@@ -1,5 +1,6 @@
-from chainbench.user import EvmUser
 from locust import constant_pacing, task
+
+from chainbench.user import EvmUser
 
 
 class SurgeProfile(EvmUser):
