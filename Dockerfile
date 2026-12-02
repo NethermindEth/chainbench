@@ -1,3 +1,14 @@
+# chainbench-grpc (Solana Yellowstone gRPC tool) build stage.
+# Builds the Rust binary from a pinned tag of the public chainstacklabs/chainbench-grpc
+# repo so `chainbench grpc` can shell out to it. protoc is vendored by the crate,
+# so no extra system deps are needed.
+FROM rust:1.90-bookworm AS grpc
+ARG CHAINBENCH_GRPC_REF=v0.4.0
+RUN git clone --depth 1 --branch "${CHAINBENCH_GRPC_REF}" \
+      https://github.com/chainstacklabs/chainbench-grpc /src \
+    && cd /src \
+    && cargo build --release
+
 # build stage
 FROM python:3.10-bookworm AS venv
 
@@ -20,6 +31,9 @@ COPY --from=venv /app/venv /app/venv/
 ENV PATH /app/venv/bin:$PATH
 
 RUN apt-get update && apt-get install -y tini htop nano curl
+
+# Bundle the chainbench-grpc binary on PATH (used by `chainbench grpc`).
+COPY --from=grpc /src/target/release/chainbench-grpc /usr/local/bin/chainbench-grpc
 
 WORKDIR /app
 COPY . ./
