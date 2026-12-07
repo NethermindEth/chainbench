@@ -1,3 +1,4 @@
+import shlex
 import subprocess
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -147,6 +148,7 @@ class LocustOptions:
     ref_url: str | None = None
     start_block: int | None = None
     end_block: int | None = None
+    corpus_path: Path | None = None
 
     def get_master_command(self) -> str:
         """Generate master command."""
@@ -214,6 +216,9 @@ class LocustOptions:
 
         if self.ref_url is not None:
             command += f" --ref-url {self.ref_url}"
+
+        if self.corpus_path is not None:
+            command += f" --corpus-path {shlex.quote(str(self.corpus_path))}"
         return command
 
 
