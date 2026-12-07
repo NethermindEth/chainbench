@@ -221,6 +221,12 @@ def validate_profile_path(ctx: Context, param: Parameter, value: str) -> str:
 )
 @click.option("--start-block", default=None, help="Start block for test data", type=int)
 @click.option("--end-block", default=None, help="End block for test data", type=int)
+@click.option(
+    "--corpus-path",
+    default=None,
+    type=click.Path(exists=True, dir_okay=False, resolve_path=True, path_type=Path),
+    help="JSONL file of raw JSON-RPC requests, used by corpus profiles (e.g. corpus.replay)",
+)
 @click.pass_context
 def start(
     ctx: Context,
@@ -257,6 +263,7 @@ def start(
     ref_url: str | None = None,
     start_block: int | None = None,
     end_block: int | None = None,
+    corpus_path: Path | None = None,
 ) -> None:
     if start_block is not None or end_block is not None:
         if start_block is None or end_block is None:
@@ -403,6 +410,7 @@ def start(
         ref_url=ref_url,
         start_block=start_block,
         end_block=end_block,
+        corpus_path=corpus_path,
     )
     # Start the Locust master
     master_command = locust_options.get_master_command()

@@ -2,6 +2,7 @@ from chainbench.user.protocol import EthBeaconUser, EvmUser, SolanaUser, StarkNe
 from chainbench.util.event import setup_event_listeners
 
 from .common import get_subclass_tasks
+from .corpus import CorpusUser
 from .http import HttpUser
 from .jsonrpc import JrpcHttpUser
 from .wss import WssJrpcUser
@@ -12,6 +13,7 @@ import locust_plugins  # isort: skip  # noqa
 setup_event_listeners()
 
 __all__ = [
+    "CorpusUser",
     "EthBeaconUser",
     "EvmUser",
     "HttpUser",

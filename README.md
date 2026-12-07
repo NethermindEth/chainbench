@@ -161,6 +161,13 @@ Here's an example of how to run a load test for Ethereum using the `evm.light` p
 chainbench start --profile evm.light --users 50 --workers 2 --test-time 12h --target https://node-url --headless --autoquit
 ```
 
+### Corpus Replay
+The `corpus.replay` profile replays recorded JSON-RPC requests instead of generating them from chain data. The corpus is a JSONL file with one full JSON-RPC request per line, passed with `--corpus-path`:
+```shell
+chainbench start --profile corpus.replay --corpus-path corpus.jsonl --users 50 --workers 2 --test-time 1h --target https://node-url --headless --autoquit
+```
+The corpus must be uncompressed, because requests are read from disk at random offsets and only a line index is kept in memory. Requests are sent unchanged, picked with a fixed seed per worker, and reported per method, plus the 4-byte selector when the call has `data` or `input`. No test data is fetched from the target.
+
 ## Load Pattern Shapes
 Load pattern shapes are used to define how the load will be distributed over time. You may specify the shape of the load pattern using the `-s` or `--shape` flag.
 This is an optional flag and if not specified, the default shape will be used. The default shape is `ramp-up` which means the load will increase linearly over time at

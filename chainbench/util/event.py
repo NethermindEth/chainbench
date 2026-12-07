@@ -65,6 +65,13 @@ def cli_custom_arguments(parser: LocustArgumentParser):
         include_in_web_ui=False,
     )
     parser.add_argument(
+        "--corpus-path",
+        type=str,
+        default=None,
+        help="JSONL file of raw JSON-RPC requests replayed by corpus profiles.",
+        include_in_web_ui=False,
+    )
+    parser.add_argument(
         "--end-block",
         type=int,
         default=None,
